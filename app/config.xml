@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets"
+        xmlns:tizen="http://tizen.org/ns/widgets"
+        id="com.hieule.slidequangcaotv" version="1.0.0" viewmodes="fullscreen">
+  <tizen:application id="com.hieule.slidequangcaotv" package="com.hieule.slidequangcaotv" required_version="5.5"/>
+  <content src="index.html"/>
+  <icon src="icon.png"/>
+  <name>Slide Quảng Cáo TV</name>
+  <description>Fullscreen advertising photo slideshow with a live exchange-rate board. Ad images come from a network JSON list, the rate board is rendered from rates set inside the app. No video, no music, no account.</description>
+  <author href="https://github.com/hieuitcz" email="lehieuit91@gmail.com">Hieu Le</author>
+  <license href="https://opensource.org/licenses/MIT">MIT</license>
+
+  <!-- Network access: the ad image list (ads.json) and the ad images
+       themselves (the images live on raw.githubusercontent.com by default,
+       but ads.json may point at any host). -->
+  <access origin="*" subdomain="true"/>
+
+  <!-- Internet for the JSON list + images; tv.inputdevice so the colour
+       and media keys reach the app (tizen.tvinputdevice.registerKey). -->
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+
+  <tizen:profile name="tv"/>
+  <tizen:setting screen-orientation="landscape" context-menu="disable"
+               background-support="disable" encryption="disable"
+               hwkey-event="enable"/>
+</widget>
